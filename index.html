@@ -58,14 +58,15 @@
 
   <h1>Privacy Policy</h1>
   <p class="sub">Market Ticker — Live Stocks, Crypto &amp; Forex Prices (Chrome extension)</p>
-  <p class="updated">Last updated: 17 August 2026 · Applies from version 2.4.0</p>
+  <p class="updated">Last updated: 11 December 2026 · Applies from version 2.4.4</p>
 
   <div class="box">
     <p>
       <strong>In short:</strong> Market Ticker does not track your browsing, does not read the
       pages you visit, and has no advertising or analytics trackers. It stores your settings
-      on your own device. It sends data to a server only in two situations: to fetch the
-      prices you asked for, and when you deliberately submit feedback or a rating.
+      on your own device. It sends data to a server in three situations: to fetch the
+      prices you asked for, once a day to report anonymous usage (which display mode the
+      ticker is in), and when you deliberately submit feedback.
     </p>
   </div>
 
@@ -111,17 +112,18 @@
     this extension. Your use of those services is subject to their own privacy policies.
   </p>
 
-  <h2>Information sent when you submit feedback or a rating</h2>
+  <h2>Information sent when you submit feedback</h2>
   <p>
-    This happens <strong>only when you actively choose it</strong> — tapping a star, or writing a
-    message and pressing send. Nothing is sent in the background. The data goes to a private
-    Google Sheet owned by the developer, and is not shared with anyone else.
+    This happens <strong>only when you actively choose it</strong> — writing a message and pressing
+    send. The data goes to a private Google Sheet owned by the developer, and is not shared
+    with anyone else. Since version 2.4.3 no star rating is collected: rating happens on the
+    Chrome Web Store itself.
   </p>
   <div class="scroll">
     <table>
       <thead><tr><th>Field</th><th>Example</th><th>Purpose</th></tr></thead>
       <tbody>
-        <tr><td>Star rating</td><td><code>4</code></td><td>To understand overall satisfaction</td></tr>
+        <tr><td>Star rating</td><td><code>4</code></td><td>Versions before 2.4.3 only — to understand overall satisfaction</td></tr>
         <tr><td>Your message</td><td>"BTC price stopped updating"</td><td>Only if you write one</td></tr>
         <tr><td>Category</td><td><code>missing-symbol</code></td><td>To triage the report</td></tr>
         <tr><td>Email</td><td><em>optional</em></td><td>Only if you type it, so we can reply</td></tr>
@@ -136,19 +138,42 @@
     </table>
   </div>
 
+  <h2>Daily anonymous usage report</h2>
+  <p>
+    Once a day, while you browse, the extension sends one small report to the same private
+    Google Sheet. It <strong>replaces</strong> the previous report for your install rather than
+    adding to a log, and if it fails to send it is dropped, not stored and retried.
+  </p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Field</th><th>Example</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Install ID</td><td><code>8f3a…c21d</code></td><td>Random, generated on install. Not linked to you, your Google account, or any other service</td></tr>
+        <tr><td>Display mode</td><td><code>expanded</code> / <code>mini</code></td><td>To learn which layout people actually use</td></tr>
+        <tr><td>Hidden</td><td><code>yes</code> / <code>no</code></td><td>Whether the ticker is switched off</td></tr>
+        <tr><td>Extension version</td><td><code>2.4.4</code></td><td>Which build is reporting</td></tr>
+        <tr><td>Language</td><td><code>en-IN</code></td><td>To prioritise localisation</td></tr>
+        <tr><td>Operating system</td><td><code>Windows</code></td><td>To reproduce platform-specific bugs</td></tr>
+        <tr><td>Days installed</td><td><code>12</code></td><td>To distinguish new users from long-term ones</td></tr>
+        <tr><td>Times popup opened</td><td><code>9</code></td><td>To distinguish light from heavy usage</td></tr>
+        <tr><td>Watchlist size</td><td><code>7</code></td><td>A count only — <strong>never the symbols themselves</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <h2>What is never collected</h2>
   <ul>
     <li><strong>Browsing history</strong> — the extension does not record, store or transmit which sites you visit</li>
     <li><strong>Page content</strong> — the widget renders in an isolated shadow DOM and does not read the page it appears on</li>
     <li><strong>Keystrokes, clicks or mouse movement</strong> on web pages</li>
     <li><strong>Your identity</strong> — no name, no account, no Google sign-in. The only personal detail ever collected is an email address, and only if you type one in</li>
-    <li><strong>Your watchlist contents</strong> in feedback submissions — only the number of symbols</li>
+    <li><strong>Your watchlist contents</strong> in feedback or usage reports — only the number of symbols</li>
     <li><strong>Cookies, advertising identifiers or third-party analytics</strong> — the extension contains none</li>
   </ul>
 
   <h2>How the information is used</h2>
   <p>
-    Feedback is used solely to fix bugs, decide what to build next, and reply to you if you
+    Feedback and usage reports are used solely to fix bugs, decide what to build next, and reply to you if you
     asked for a reply. It is <strong>not sold</strong>, not shared with third parties, and not used
     for advertising, profiling, or credit assessment.
   </p>
